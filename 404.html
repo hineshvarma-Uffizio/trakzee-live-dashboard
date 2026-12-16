@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — Trakzee Live Dashboard</title>
+  <script>
+    (function () {
+      var path = window.location.pathname;
+      var segments = path.replace(/\/+$/, '').split('/').filter(Boolean);
+      var last = segments[segments.length - 1] || '';
+      var base = segments.length > 1 ? '/' + segments.slice(0, -1).join('/') + '/' : '/';
+      var search = new URLSearchParams(window.location.search);
+      if (last === 'edit') {
+        search.set('mode', 'edit');
+      } else if (last === 'report' && !search.has('type')) {
+        search.set('type', 'today-activity');
+      }
+      var qs = search.toString();
+      window.location.replace(base + (qs ? '?' + qs : ''));
+    })();
+  </script>
+</head>
+<body></body>
+</html>
